@@ -1,0 +1,497 @@
+
+/* ==================================
+   PENGATURAN DASAR
+================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #eaf0f8;
+    color: #24364b;
+    line-height: 1.6;
+}
+
+.container {
+    width: 92%;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+
+/* ==================================
+   HEADER
+================================== */
+
+.main-header {
+    background-color: #102d50;
+    color: white;
+    text-align: center;
+    padding: 28px 20px;
+    border-radius: 6px;
+    margin-bottom: 22px;
+}
+
+.main-header h1 {
+    color: white;
+    font-size: 28px;
+    margin-bottom: 7px;
+}
+
+.main-header p {
+    color: #dce8f7;
+    font-size: 15px;
+}
+
+.header-line {
+    color: #b8cce5;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+
+/* ==================================
+   NAVIGASI HALAMAN
+================================== */
+
+.page-navigation {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.nav-button {
+    flex: 1;
+    padding: 14px 12px;
+    border: 1px solid #245b96;
+    border-radius: 5px;
+    background-color: white;
+    color: #183e6b;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.nav-button:hover {
+    background-color: #e2ebf6;
+}
+
+.nav-button.active {
+    background-color: #245b96;
+    color: white;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ==================================
+   SECTION
+================================== */
+
+.section {
+    background-color: white;
+    border: 1px solid #d4deeb;
+    border-radius: 6px;
+    margin-bottom: 24px;
+    overflow: hidden;
+}
+
+.section-heading {
+    background-color: #183e6b;
+    padding: 15px 20px;
+    text-align: center;
+}
+
+.section-heading h2 {
+    color: white;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.section-content {
+    padding: 24px;
+}
+
+
+/* ==================================
+   KETERANGAN
+================================== */
+
+.description {
+    color: #455b75;
+    font-size: 14px;
+    text-align: justify;
+    margin-bottom: 18px;
+    line-height: 1.7;
+}
+
+
+/* ==================================
+   FORM INPUT
+================================== */
+
+.search-form {
+    max-width: 750px;
+    margin: 10px auto 0;
+}
+
+label {
+    display: block;
+    color: #183e6b;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+input,
+select {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 19px;
+    border: 1px solid #bdcadd;
+    border-radius: 5px;
+    background-color: white;
+    color: #24364b;
+    font-size: 14px;
+}
+
+input::placeholder {
+    color: #8796a9;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #245b96;
+    box-shadow: 0 0 0 2px rgba(36, 91, 150, 0.12);
+}
+
+
+/* ==================================
+   BUTTON
+================================== */
+
+.primary-button {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    background-color: #245b96;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.primary-button:hover {
+    background-color: #183e6b;
+}
+
+
+/* ==================================
+   HASIL PENCARIAN
+================================== */
+
+.result-area {
+    border-top: 1px solid #dce3ec;
+    margin-top: 25px;
+    padding-top: 20px;
+}
+
+.result-area h3 {
+    color: #183e6b;
+    font-size: 18px;
+    margin-bottom: 13px;
+}
+
+#searchResult {
+    background-color: #f1f5fa;
+    border: 1px solid #dce3ec;
+    border-radius: 5px;
+    padding: 18px;
+    color: #24364b;
+    overflow-wrap: anywhere;
+}
+
+#searchResult p {
+    color: #33475f;
+    margin-bottom: 8px;
+}
+
+#searchResult p:last-child {
+    margin-bottom: 0;
+}
+
+#searchResult hr {
+    border: none;
+    border-top: 1px solid #cbd6e3;
+    margin: 13px 0;
+}
+
+
+/* ==================================
+   STATUS PENGUJIAN
+================================== */
+
+#testStatus {
+    background-color: #edf3fa;
+    border-left: 4px solid #245b96;
+    padding: 13px;
+    margin-top: 18px;
+    color: #183e6b;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==================================
+   GRAFIK
+================================== */
+
+.chart-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 18px;
+}
+
+.chart-container canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    background-color: white;
+}
+
+.legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 28px;
+    margin-top: 16px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.linear-legend {
+    color: #2563eb;
+}
+
+.binary-legend {
+    color: #dc2626;
+}
+
+
+/* ==================================
+   TABEL HASIL PENGUJIAN
+================================== */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 15px;
+}
+
+table {
+    width: 100%;
+    min-width: 1450px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+thead th {
+    background-color: #245b96;
+    color: white;
+    padding: 13px 10px;
+    text-align: center;
+    border: 1px solid #dce3ec;
+    white-space: nowrap;
+}
+
+/* Header Binary Search */
+.table-container thead tr:first-child th:nth-child(3) {
+    background-color: #102d50;
+    border-left: 4px solid #ffffff;
+}
+
+/* Pembatas pada subheader Binary Search */
+.table-container thead tr:nth-child(2) th:nth-child(7) {
+    border-left: 4px solid #102d50;
+}
+
+/* Isi tabel */
+tbody td {
+    color: #33475f;
+    padding: 12px 10px;
+    text-align: center;
+    border: 1px solid #dce3ec;
+    white-space: nowrap;
+}
+
+/* Pembatas tegas antara Linear dan Binary */
+tbody td:nth-child(8) {
+    border-left: 4px solid #102d50;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f0f4f9;
+}
+
+tbody tr:nth-child(odd) {
+    background-color: white;
+}
+
+tbody tr:hover {
+    background-color: #e2ebf6;
+}
+
+tbody td:first-child {
+    font-weight: bold;
+    background-color: #edf3fa;
+}
+
+
+/* ==================================
+   WAKTU SORTING
+================================== */
+
+.sorting-summary {
+    background-color: #f1f5fa;
+    border-left: 4px solid #245b96;
+    padding: 18px;
+    margin-top: 15px;
+    border-radius: 4px;
+}
+
+.sorting-summary h3 {
+    color: #183e6b;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.sorting-summary p {
+    color: #33475f;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+
+/* ==================================
+   MINI ANALISIS
+================================== */
+
+.adr-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.adr-item {
+    background-color: #f1f5fa;
+    border-left: 4px solid #245b96;
+    padding: 18px;
+    border-radius: 4px;
+}
+
+.adr-item h3,
+.adr-conclusion h3 {
+    color: #183e6b;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.adr-item p,
+.adr-conclusion p {
+    color: #33475f;
+    font-size: 14px;
+    line-height: 1.7;
+    text-align: justify;
+    margin-bottom: 9px;
+}
+
+.adr-item p:last-child,
+.adr-conclusion p:last-child {
+    margin-bottom: 0;
+}
+
+.adr-conclusion {
+    background-color: #e5edf8;
+    border: 1px solid #c5d5e9;
+    padding: 19px;
+    border-radius: 4px;
+}
+
+
+/* ==================================
+   FOOTER
+================================== */
+
+.footer {
+    background-color: #102d50;
+    color: white;
+    text-align: center;
+    padding: 17px;
+    border-radius: 5px;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.footer p {
+    color: #dce8f7;
+}
+
+
+/* ==================================
+   RESPONSIVE
+================================== */
+
+@media (max-width: 800px) {
+
+    .container {
+        width: 95%;
+        margin: 20px auto;
+    }
+
+    .section-content {
+        padding: 17px;
+    }
+
+    .main-header h1 {
+        font-size: 23px;
+    }
+
+    .section-heading h2 {
+        font-size: 17px;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .page-navigation {
+        flex-direction: column;
+    }
+
+    .main-header h1 {
+        font-size: 21px;
+    }
+
+    .section-content {
+        padding: 14px;
+    }
+
+    .legend {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+
+}

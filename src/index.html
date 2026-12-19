@@ -1,0 +1,536 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Search Algorithm</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+     <!-- JavaScript: gunakan defer -->
+    <script src="js/sorting.js" defer></script>
+    <script src="js/dataset.js" defer></script>
+    <script src="js/linearSearch.js" defer></script>
+    <script src="js/binarySearch.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="js/pengujian.js" defer></script>
+    <script src="js/visualisasi.js" defer></script>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <header class="main-header">
+            <h1>Restaurant Search Algorithm</h1>
+            <p>Perbandingan Algoritma Linear Search dan Binary Search</p>
+            <div class="header-line">
+                Zomato Restaurants Dataset
+            </div>
+        </header>
+
+
+        <!-- NAVIGASI DUA HALAMAN -->
+        <nav class="page-navigation">
+
+            <button
+                type="button"
+                id="searchPageButton"
+                class="nav-button active">
+                01. Pencarian Restoran
+            </button>
+
+            <button
+                type="button"
+                id="testingPageButton"
+                class="nav-button">
+                02. Pengujian Algoritma
+            </button>
+
+        </nav>
+
+
+        <!-- ==================================
+             HALAMAN 1: PENCARIAN
+        =================================== -->
+
+        <main id="searchPage">
+
+            <section class="section">
+
+                <div class="section-heading">
+                    <h2>Pencarian Restoran</h2>
+                </div>
+
+                <div class="section-content">
+
+                    <p class="description">
+                        Cari restoran berdasarkan nama menggunakan
+                        algoritma Linear Search atau Binary Search.
+                    </p>
+
+                    <div class="search-form">
+
+                        <label for="restaurantName">
+                            Nama Restoran
+                        </label>
+
+                        <input
+                            type="text"
+                            id="restaurantName"
+                            placeholder="Masukkan nama restoran..."
+                        >
+
+                        <label for="algorithm">
+                            Pilih Algoritma
+                        </label>
+
+                        <select id="algorithm">
+
+                            <option value="linear">
+                                Linear Search (Iteratif)
+                            </option>
+
+                            <option value="binary">
+                                Binary Search (Rekursif)
+                            </option>
+
+                        </select>
+
+                        <button
+                            type="button"
+                            id="searchButton"
+                            class="primary-button">
+                            Cari Restoran
+                        </button>
+
+                    </div>
+
+                    <div class="result-area">
+
+                        <h3>Hasil Pencarian</h3>
+
+                        <div id="searchResult">
+                            <p>
+                                Hasil pencarian akan ditampilkan di sini.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- ==================================
+             HALAMAN 2: PENGUJIAN
+        =================================== -->
+
+        <main id="testingPage" hidden>
+
+
+            <!-- BENCHMARK -->
+
+            <section class="section">
+
+                <div class="section-heading">
+                    <h2>Benchmark Algoritma</h2>
+                </div>
+
+                <div class="section-content">
+
+                    <p class="description">
+                        Pengujian dilakukan untuk membandingkan kinerja
+                        Linear Search dan Binary Search berdasarkan
+                        enam ukuran dataset dan tiga skenario pencarian.
+                    </p>
+
+                    <label for="sizeFilter">
+                        Pilih Ukuran Data
+                    </label>
+
+                    <select id="sizeFilter">
+
+    <option value="all">
+        Semua Ukuran Data
+    </option>
+
+    <option value="100">100 Restoran</option>
+    <option value="500">500 Restoran</option>
+    <option value="1000">1.000 Restoran</option>
+    <option value="2000">2.000 Restoran</option>
+    <option value="4000">4.000 Restoran</option>
+    <option value="6000">6.000 Restoran</option>
+
+</select>
+
+                    <button
+                        type="button"
+                        id="runTestButton"
+                        class="primary-button">
+                        Jalankan Pengujian
+                    </button>
+
+                    <div id="testStatus">
+                        Pengujian belum dijalankan.
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- GRAFIK BEST CASE -->
+
+            <section class="section">
+
+                <div class="section-heading">
+                    <h2>Grafik Best Case</h2>
+                </div>
+
+                <div class="section-content">
+
+                    <p class="description">
+                        Menampilkan waktu eksekusi kedua algoritma
+                        ketika target ditemukan pada kondisi terbaik.
+                    </p>
+
+                    <div class="chart-container">
+                        <canvas
+                            id="bestCaseChart"
+                            width="1100"
+                            height="400">
+                        </canvas>
+                    </div>
+
+                    <div class="legend">
+                        <span class="linear-legend">● Linear Search</span>
+                        <span class="binary-legend">● Binary Search</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- GRAFIK AVERAGE CASE -->
+
+            <section class="section">
+
+                <div class="section-heading">
+                    <h2>Grafik Average Case</h2>
+                </div>
+
+                <div class="section-content">
+
+                    <p class="description">
+                        Menampilkan waktu eksekusi kedua algoritma
+                        pada kondisi pencarian rata-rata.
+                    </p>
+
+                    <div class="chart-container">
+                        <canvas
+                            id="averageCaseChart"
+                            width="1100"
+                            height="400">
+                        </canvas>
+                    </div>
+
+                    <div class="legend">
+                        <span class="linear-legend">● Linear Search</span>
+                        <span class="binary-legend">● Binary Search</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- GRAFIK WORST CASE -->
+
+            <section class="section">
+
+                <div class="section-heading">
+                    <h2>Grafik Worst Case</h2>
+                </div>
+
+                <div class="section-content">
+
+                    <p class="description">
+                        Menampilkan waktu eksekusi kedua algoritma
+                        ketika target tidak ditemukan.
+                    </p>
+
+                    <div class="chart-container">
+                        <canvas
+                            id="worstCaseChart"
+                            width="1100"
+                            height="400">
+                        </canvas>
+                    </div>
+
+                    <div class="legend">
+                        <span class="linear-legend">● Linear Search</span>
+                        <span class="binary-legend">● Binary Search</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+<!-- GRAFIK GABUNGAN RUNNING TIME -->
+
+<section class="section">
+
+    <div class="section-heading">
+        <h2>Grafik Gabungan Running Time</h2>
+    </div>
+
+    <div class="section-content">
+
+        <p class="description">
+            Grafik ini membandingkan waktu eksekusi
+            Linear Search dan Binary Search pada kondisi
+            Best Case, Average Case, dan Worst Case.
+        </p>
+
+        <div class="chart-container">
+
+            <canvas
+                id="combinedRunningTimeChart"
+                width="1100"
+                height="500">
+            </canvas>
+
+        </div>
+
+        <div class="legend">
+
+            <span style="color:#2563eb">
+                ● Linear Best
+            </span>
+
+            <span style="color:#06b6d4">
+                ● Linear Average
+            </span>
+
+            <span style="color:#1e3a8a">
+                ● Linear Worst
+            </span>
+
+            <span style="color:#dc2626">
+                ● Binary Best
+            </span>
+
+            <span style="color:#f97316">
+                ● Binary Average
+            </span>
+
+            <span style="color:#9333ea">
+                ● Binary Worst
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+            <!-- TABEL HASIL PENGUJIAN -->
+
+            <section class="section">
+
+                <div class="section-heading">
+                    <h2>Tabel Hasil Pengujian</h2>
+                </div>
+
+                <div class="section-content">
+
+                    <p class="description">
+                        Tabel menyajikan jumlah perbandingan dan
+                        waktu eksekusi Linear Search serta Binary Search
+                        berdasarkan ukuran dataset dan skenario pencarian.
+                    </p>
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th rowspan="2">
+                                        Ukuran Data (n)
+                                    </th>
+
+                                    <th colspan="6">
+                                        Linear Search
+                                    </th>
+
+                                    <th colspan="6">
+                                        Binary Search
+                                    </th>
+
+                                </tr>
+
+                                <tr>
+
+                                    <th>Best Comp.</th>
+                                    <th>Best Time(s)</th>
+
+                                    <th>Average Comp.</th>
+                                    <th>Average Time(s)</th>
+
+                                    <th>Worst Comp.</th>
+                                    <th>Worst Time(s)</th>
+
+                                    <th>Best Comp.</th>
+                                    <th>Best Time(s)</th>
+
+                                    <th>Average Comp.</th>
+                                    <th>Average Time(s)</th>
+
+                                    <th>Worst Comp.</th>
+                                    <th>Worst Time(s)</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="testTableBody">
+                                <!-- Diisi oleh JavaScript -->
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- WAKTU SORTING -->
+
+            <section class="section">
+
+                <div class="section-heading">
+                    <h2>Waktu Pengurutan Data (Insertion Sort)</h2>
+                </div>
+
+                <div class="section-content">
+
+                    <p class="description">
+                        Bagian ini menampilkan waktu yang dibutuhkan
+                        Insertion Sort untuk mengurutkan setiap ukuran
+                        dataset sebelum digunakan oleh Binary Search.
+                    </p>
+
+                    <div class="sorting-summary">
+
+                        <h3>Hasil Waktu Sorting</h3>
+
+                        <div id="sortingInfo">
+                            <p>
+                                Waktu sorting akan muncul setelah
+                                pengujian dijalankan.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ANALISIS -->
+
+            <section class="section">
+
+                <div class="section-heading">
+                    <h2>Analisis Perbandingan Algoritma</h2>
+                </div>
+
+                <div class="section-content adr-content">
+
+                    <div class="adr-item">
+
+                        <h3>Linear Search</h3>
+
+                        <p>
+                            Linear Search melakukan pencarian secara
+                            berurutan dari elemen pertama hingga elemen
+                            yang dicari ditemukan atau seluruh data
+                            selesai diperiksa.
+                        </p>
+
+                        <p>
+                            Kompleksitas waktu Best Case adalah O(1),
+                            sedangkan Average Case dan Worst Case adalah O(n).
+                        </p>
+
+                    </div>
+
+                    <div class="adr-item">
+
+                        <h3>Binary Search</h3>
+
+                        <p>
+                            Binary Search melakukan pencarian dengan
+                            membagi rentang data menjadi dua bagian
+                            secara berulang. Algoritma ini membutuhkan
+                            data yang telah diurutkan.
+                        </p>
+
+                        <p>
+                            Kompleksitas waktu Best Case adalah O(1),
+                            sedangkan Average Case dan Worst Case adalah O(log n).
+                        </p>
+
+                    </div>
+
+                    <div class="adr-conclusion">
+
+                        <h3>Kesimpulan</h3>
+
+                        <p>
+                            Hasil pengujian digunakan untuk mengetahui
+                            perbedaan kinerja Linear Search dan Binary
+                            Search berdasarkan jumlah perbandingan
+                            dan waktu eksekusi.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            <p>Restaurant Search Algorithm</p>
+            <p>Linear Search | Binary Search | Insertion Sort</p>
+
+        </footer>
+
+    </div>
+
+
+</body>
+
+</html>
+
